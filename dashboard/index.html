@@ -1489,10 +1489,10 @@ const when = v => dayOf(v) === today() ? timeOf(v) : `${shortDay(dayOf(v))} ${ti
 
 const AI_NAME = { claude: 'Claude Code', codex: 'Codex', hermes: 'Hermes' };
 const ON_WIN = /Windows/i.test(navigator.userAgent), TERM = ON_WIN ? 'PowerShell' : '터미널';
-/** Windows는 로그인 명령 앞에 C드라이브로 옮기는 명령을 먼저 실행한다 */
-const MOVE = ON_WIN ? 'cd C:\\' : '';
 /** 데스크톱 앱의 로그인은 대시보드가 부르는 프로그램(CLI)으로 넘어가지 않는다. 그 프로그램에 한 번 따로 로그인하는 명령 */
-const LOGIN = { claude: { command: 'claude auth login', account: 'Claude 데스크톱 앱과 같은 계정' }, codex: { command: 'codex login', account: 'ChatGPT 계정' } };
+const LOGIN = { claude: { command: 'claude auth login', update: 'claude update', account: 'Claude 데스크톱 앱과 같은 계정' }, codex: { command: 'codex login', account: 'ChatGPT 계정' } };
+/** 로그인할 때 차례로 실행할 명령: 업데이트(Claude Code) → C드라이브로 이동(Windows) → 로그인 */
+const loginSteps = how => [[how.update, '를 실행해 업데이트가 끝날 때까지 기다립니다.'], [ON_WIN && 'cd C:\\', '를 실행해 C드라이브로 이동합니다.'], [how.command, '을 실행합니다.']].filter(([c]) => c);
 const isLogin = m => /log ?in|authenticat|api key|401/i.test(String(m ?? ''));
 /** 로그인 방법: 새 창에서 명령 한 줄. 이미 열려 있던 창은 새로 깐 프로그램을 찾지 못할 수 있다 */
 function loginHelp(kind) {
@@ -1501,20 +1501,19 @@ function loginHelp(kind) {
     el('p', {}, `${AI_NAME[kind]}는 데스크톱 앱과 로그인을 따로 합니다. 이 컴퓨터에서 한 번만 하면 됩니다.`),
     el('ol', { class: 'steps' }, [
       `${TERM}을 새 창으로 엽니다. 이미 열려 있던 창은 쓰지 않습니다.`,
-      MOVE ? [el('code', {}, MOVE), '를 입력하고 Enter를 누릅니다.'] : null,
-      [el('code', {}, how.command), '을 붙여 넣고 Enter를 누릅니다.'],
+      ...loginSteps(how).map(([command, what]) => [el('code', {}, command), what]),
       `브라우저가 열리면 ${how.account}으로 로그인합니다.`,
       '대시보드로 돌아와 다시 누릅니다.',
-    ].filter(Boolean).map(t => el('li', {}, t))),
-    kind === 'claude' ? el('p', { class: 'meta' }, '"unknown command"가 나오면 claude update를 실행하고, 창을 닫았다가 새 창에서 다시 합니다.') : null,
-    el('div', { class: 'row-end' }, button('명령 복사', copy([MOVE, how.command].filter(Boolean).join('; ')), { class: 'btn btn--main' })));
+    ].map(t => el('li', {}, t))),
+    kind === 'claude' ? el('p', { class: 'meta' }, '"unknown command"가 나오면 창을 닫고 새 창에서 다시 합니다.') : null,
+    el('div', { class: 'row-end' }, button('명령 복사', copy(loginSteps(how).map(([command]) => command).join('; ')), { class: 'btn btn--main' })));
 }
 /** 실행이 멈춘 까닭을 할 일로 바꿔 알린다 */
 const failure = e => {
   const m = String(e?.message ?? e ?? ''), kind = brain?.engine?.kind, who = AI_NAME[kind] ?? 'Claude Code';
   if (/connection (error|refused)|ECONNREFUSED|ENOTFOUND|ETIMEDOUT/i.test(m)) return 'AI 모델에 닿지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.';
   if (kind === 'codex' && /not inside a trusted directory|sandbox|approval/i.test(m)) return `Codex가 작업폴더에 쓰지 못했습니다. ${TERM}에서 작업폴더로 들어가 codex를 한 번 열고 이 폴더를 믿는다고 답한 뒤 다시 눌러 주세요. (${m.slice(0, 120)})`;
-  if (isLogin(m) && LOGIN[kind ?? 'claude']) return `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. ${TERM}을 새 창으로 열고 ${MOVE ? `${MOVE} 를 실행한 다음 ` : ''}${LOGIN[kind ?? 'claude'].command}을 실행해 로그인한 뒤 다시 눌러 주세요.`;
+  if (isLogin(m) && LOGIN[kind ?? 'claude']) return `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. ${TERM}을 새 창으로 열고 ${loginSteps(LOGIN[kind ?? 'claude']).map(([command]) => command).join(' → ')} 순서로 실행해 로그인한 뒤 다시 눌러 주세요.`;
   return isLogin(m) ? `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. 로그인한 뒤 다시 눌러 주세요.` : /limit|quota|429/i.test(m) ? `${kind === 'codex' ? 'ChatGPT' : kind === 'hermes' ? 'AI' : 'Claude'} 사용량 한도에 닿았습니다. 나중에 다시 누르면 이어서 받습니다.` : m || '처리하지 못했습니다.';
 };
 

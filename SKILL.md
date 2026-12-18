@@ -481,15 +481,16 @@ Windows면 공통으로 알린다: 설정 → 시스템 → 전원에서 "절전
    - 주소는 이 컴퓨터에서만 열린다. 서버는 작업폴더만 고치고, 스킬 · 예약 작업 목록은 읽기만 한다.
    - 새 파일 채우기 · 요약 다시 쓰기 · 스킬 단추는 이 컴퓨터의 Claude Code · Codex · Hermes 가운데 `~/.my-brain.json`의 `AI`에 맞는 것으로 돈다. 그것이 없으면 있는 것을 쓰고, 셋 다 없으면 AI에 붙여 넣을 말을 보여 준다. Claude Code로 돌 때 새 파일 채우기는 Haiku, 요약 다시 쓰기는 Sonnet, 스킬 단추는 그 사람의 기본 모델을 쓴다.
 4. 단추가 쓸 프로그램의 로그인을 확인한다. Claude 데스크톱 앱 · ChatGPT 앱의 로그인은 대시보드가 부르는 프로그램(Claude Code · Codex)으로 넘어가지 않는다.
-   - Claude Code: `claude auth status`를 실행해 `"loggedIn": true`인지만 본다(계정 정보는 옮겨 적지 않는다). `claude --version`이 2.1.277보다 낮으면 아래 안내 앞에 `claude update`를 넣는다.
+   - Claude Code: `claude auth status`를 실행해 `"loggedIn": true`인지만 본다(계정 정보는 옮겨 적지 않는다).
    - Codex: `codex login status`로 본다.
    - 명령이 없으면(프로그램이 없음) 넘어간다. 대시보드가 붙여 넣을 말로 대신한다. Cowork는 명령이 내 컴퓨터에서 돌지 않으니 확인하지 않고 아래 안내만 보여 준다.
    - 로그인 전이면 이렇게 안내한다. 로그인 명령은 직접 실행하지 않는다(브라우저 로그인은 사람이 한다).
      1) PowerShell(Mac은 터미널)을 새 창으로 연다. 설치나 업데이트 전에 열어 둔 창에서는 명령을 찾지 못하거나 로그인이 되지 않는다
-     2) Windows는 `cd C:\`를 먼저 실행한다(C드라이브로 이동). Mac은 이 줄을 빼고 안내한다
-     3) `claude auth login`(Codex는 `codex login`)을 실행한다
-     4) 브라우저가 열리면 데스크톱 앱과 같은 계정으로 로그인한다
-     5) "unknown command"가 나오면 `claude update`를 실행하고, 창을 닫았다가 새 창에서 다시 한다
+     2) `claude update`로 먼저 업데이트한다. Codex는 이 줄을 빼고 안내한다
+     3) Windows는 `cd C:\`를 실행한다(C드라이브로 이동). Mac은 이 줄을 빼고 안내한다
+     4) `claude auth login`(Codex는 `codex login`)을 실행한다
+     5) 브라우저가 열리면 데스크톱 앱과 같은 계정으로 로그인한다
+     6) "unknown command"가 나오면 창을 닫고 새 창에서 다시 한다
 5. "대시보드 열어줘"면 2번만 한다. "대시보드 꺼줘"면 같은 명령 끝에 `stop`을 붙여 실행한다.
 
 ### 다른 AI에 설치
