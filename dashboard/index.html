@@ -324,6 +324,7 @@ input[type=date].pick { color-scheme: dark; }
 .db__brief.is-view { grid-template-columns: minmax(0, 1fr); gap: 4px; } .is-view .brief__act { margin: 4px 6px 8px; }
 .doc__title .bundle { display: inline-flex; vertical-align: -2px; margin-right: 6px; color: var(--stone); } .bundle svg { width: 14px; height: 14px; } .inside { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; } .inside li { padding: 4px 10px; border-radius: 6px; background: var(--pebble); font-size: 12px; }
 @media (max-width: 900px) { .db__brief { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.run-note { margin: 0; font-size: 12px; line-height: 1.5; color: var(--stone); word-break: keep-all; }
 .login-help { display: grid; gap: 10px; font-size: 14px; color: var(--charcoal); word-break: keep-all; overflow-wrap: anywhere; }
 .login-help code { font: 13px var(--mono); color: var(--ink); background: var(--pebble); padding: 1px 6px; border-radius: 4px; }
 </style>
@@ -1487,7 +1488,9 @@ const today = () => dayOf(Date.now()), shortDay = d => `${d.slice(0, 4) === toda
 const when = v => dayOf(v) === today() ? timeOf(v) : `${shortDay(dayOf(v))} ${timeOf(v)}`;
 
 const AI_NAME = { claude: 'Claude Code', codex: 'Codex', hermes: 'Hermes' };
-const TERM = /Windows/i.test(navigator.userAgent) ? 'PowerShell' : '터미널';
+const ON_WIN = /Windows/i.test(navigator.userAgent), TERM = ON_WIN ? 'PowerShell' : '터미널';
+/** Windows는 로그인 명령 앞에 C드라이브로 옮기는 명령을 먼저 실행한다 */
+const MOVE = ON_WIN ? 'cd C:\\' : '';
 /** 데스크톱 앱의 로그인은 대시보드가 부르는 프로그램(CLI)으로 넘어가지 않는다. 그 프로그램에 한 번 따로 로그인하는 명령 */
 const LOGIN = { claude: { command: 'claude auth login', account: 'Claude 데스크톱 앱과 같은 계정' }, codex: { command: 'codex login', account: 'ChatGPT 계정' } };
 const isLogin = m => /log ?in|authenticat|api key|401/i.test(String(m ?? ''));
@@ -1498,19 +1501,20 @@ function loginHelp(kind) {
     el('p', {}, `${AI_NAME[kind]}는 데스크톱 앱과 로그인을 따로 합니다. 이 컴퓨터에서 한 번만 하면 됩니다.`),
     el('ol', { class: 'steps' }, [
       `${TERM}을 새 창으로 엽니다. 이미 열려 있던 창은 쓰지 않습니다.`,
+      MOVE ? [el('code', {}, MOVE), '를 입력하고 Enter를 누릅니다.'] : null,
       [el('code', {}, how.command), '을 붙여 넣고 Enter를 누릅니다.'],
       `브라우저가 열리면 ${how.account}으로 로그인합니다.`,
       '대시보드로 돌아와 다시 누릅니다.',
-    ].map(t => el('li', {}, t))),
+    ].filter(Boolean).map(t => el('li', {}, t))),
     kind === 'claude' ? el('p', { class: 'meta' }, '"unknown command"가 나오면 claude update를 실행하고, 창을 닫았다가 새 창에서 다시 합니다.') : null,
-    el('div', { class: 'row-end' }, button('명령 복사', copy(how.command), { class: 'btn btn--main' })));
+    el('div', { class: 'row-end' }, button('명령 복사', copy([MOVE, how.command].filter(Boolean).join('; ')), { class: 'btn btn--main' })));
 }
 /** 실행이 멈춘 까닭을 할 일로 바꿔 알린다 */
 const failure = e => {
   const m = String(e?.message ?? e ?? ''), kind = brain?.engine?.kind, who = AI_NAME[kind] ?? 'Claude Code';
   if (/connection (error|refused)|ECONNREFUSED|ENOTFOUND|ETIMEDOUT/i.test(m)) return 'AI 모델에 닿지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.';
   if (kind === 'codex' && /not inside a trusted directory|sandbox|approval/i.test(m)) return `Codex가 작업폴더에 쓰지 못했습니다. ${TERM}에서 작업폴더로 들어가 codex를 한 번 열고 이 폴더를 믿는다고 답한 뒤 다시 눌러 주세요. (${m.slice(0, 120)})`;
-  if (isLogin(m) && LOGIN[kind ?? 'claude']) return `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. ${TERM}을 새 창으로 열고 ${LOGIN[kind ?? 'claude'].command}을 실행해 로그인한 뒤 다시 눌러 주세요.`;
+  if (isLogin(m) && LOGIN[kind ?? 'claude']) return `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. ${TERM}을 새 창으로 열고 ${MOVE ? `${MOVE} 를 실행한 다음 ` : ''}${LOGIN[kind ?? 'claude'].command}을 실행해 로그인한 뒤 다시 눌러 주세요.`;
   return isLogin(m) ? `이 컴퓨터의 ${who}에 로그인되어 있지 않습니다. 로그인한 뒤 다시 눌러 주세요.` : /limit|quota|429/i.test(m) ? `${kind === 'codex' ? 'ChatGPT' : kind === 'hermes' ? 'AI' : 'Claude'} 사용량 한도에 닿았습니다. 나중에 다시 누르면 이어서 받습니다.` : m || '처리하지 못했습니다.';
 };
 
@@ -1918,7 +1922,7 @@ async function openSkill(s) {
     if (!ready) { await navigator.clipboard.writeText(`${s.id} 스킬로 해줘: ${input.value}`.trim()); return toast('복사했습니다. AI 대화창에 붙여 넣어 주세요.'); }
     const run = { skill: s.id, log: [], at: Date.now() }; runs.unshift(run); showRun(run); await talk(run, input.value.trim());
   });
-  runDialog.replaceChildren(head('run-title', s.id, runDialog, s.description), el('div', { class: 'dialog__body ask' }, input, el('div', { class: 'row-end' }, ready ? null : el('span', { class: 'meta' }, '이 컴퓨터에 Claude Code · Codex · Hermes가 없어 요청을 복사합니다.'), el('button', { class: 'btn btn--main', type: 'button', onclick: go }, ready ? [icon('play'), '실행'] : '복사'))));
+  runDialog.replaceChildren(head('run-title', s.id, runDialog, s.description), el('div', { class: 'dialog__body ask' }, ready ? el('p', { class: 'run-note' }, '결과만 받아보는 스킬만 여기서 실행하세요. AI와 대화/컨펌이 필요한 스킬은 클로드 대화창에서 하는게 좋습니다.') : null, input, el('div', { class: 'row-end' }, ready ? null : el('span', { class: 'meta' }, '이 컴퓨터에 Claude Code · Codex · Hermes가 없어 요청을 복사합니다.'), el('button', { class: 'btn btn--main', type: 'button', onclick: go }, ready ? [icon('play'), '실행'] : '복사'))));
   runDialog.showModal(); input.focus();
 }
 /** 스킬이 세컨브레인에 쓴 문서가 있으면 끝난 뒤 화면에 나타난다 */

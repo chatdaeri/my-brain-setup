@@ -172,9 +172,10 @@ for s in setup daily find check; do git clone https://github.com/chatdaeri/my-br
 Claude 데스크톱 앱 · ChatGPT 앱에 로그인해 있어도, 대시보드가 부르는 Claude Code · Codex 프로그램은 따로 로그인해야 합니다. 이 컴퓨터에서 한 번만 하면 됩니다. 로그인 전에 단추를 누르면 대시보드가 이 방법을 띄웁니다.
 
 1. PowerShell(Mac은 터미널)을 **새 창으로** 엽니다. 설치나 업데이트 전에 열어 둔 창에서는 되지 않습니다.
-2. Claude Code는 `claude auth login`, Codex는 `codex login`을 실행합니다.
-3. 브라우저가 열리면 데스크톱 앱과 같은 계정으로 로그인합니다.
-4. 대시보드로 돌아와 다시 누릅니다.
+2. Windows는 `cd C:\`를 먼저 실행해 C드라이브로 이동합니다. Mac은 건너뜁니다.
+3. Claude Code는 `claude auth login`, Codex는 `codex login`을 실행합니다.
+4. 브라우저가 열리면 데스크톱 앱과 같은 계정으로 로그인합니다.
+5. 대시보드로 돌아와 다시 누릅니다.
 
 "unknown command"가 나오면 `claude update`를 실행하고, 창을 닫았다가 새 창에서 다시 합니다.
 
