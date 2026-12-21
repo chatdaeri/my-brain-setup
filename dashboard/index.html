@@ -259,7 +259,7 @@ button.pick { text-align: left; white-space: nowrap; overflow: hidden; cursor: p
 .doc__title button { max-width: 100%; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; vertical-align: middle; } .doc__title button:hover { text-decoration: underline; } .doc__title:has(.off) button { max-width: calc(100% - 52px); color: var(--ash); text-decoration: line-through; } .doc__title .off { margin-left: 8px; vertical-align: middle; }
 /* 표 화면에서 연 문서는 오른쪽에서 나온다 */
 .dialog--side { width: min(560px, 100vw); height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 0; } .dialog--side::backdrop { background: rgba(0, 0, 0, .35); }
-@media (max-width: 900px) { .db { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; } .db__side { gap: 8px; } .db__list { display: flex; overflow-x: auto; margin: 0; padding: 0; } .db__list h3 { display: none; } .side__item { width: auto; flex: none; } .db__foot { grid-template-columns: 1fr 1fr; } .db__head { flex-wrap: wrap; } .db__about { flex-basis: 100%; order: 3; } .db__head .search { order: 4; flex: 1; } .db__head .search input { width: 100%; } }
+@media (max-width: 900px) { .db { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; } .db__side { gap: 8px; } .db__list { display: flex; overflow-x: auto; margin: 0; padding: 0; } .db__list h3 { display: none; } .side__item { width: auto; flex: none; } .db__head { flex-wrap: wrap; } .db__about { flex-basis: 100%; order: 3; } .db__head .search { order: 4; flex: 1; } .db__head .search input { width: 100%; } }
 
 /* 위쪽 상태 · 프로젝트 칸 · 이전 값과 근거 · 글 고치기 */
 .topbar__state.is-calm { color: var(--stone); } .topbar__state.is-bad { color: var(--bad); }
@@ -278,15 +278,8 @@ input[type=date].pick { color-scheme: dark; }
 .names { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .name { position: absolute; top: 0; left: 0; visibility: hidden; display: inline-flex; align-items: center; gap: 6px; max-width: min(47%, 200px); height: 24px; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--paper) 90%, transparent); font-size: 12px; pointer-events: auto; } .name i { width: 5px; height: 5px; } .name span { color: var(--stone); font-size: 11px; } .name:hover, .name[aria-pressed="true"] { color: var(--hub); } .stage__core { position: absolute; left: 4px; bottom: 4px; }
 .db__table.is-globe { display: flex; flex-direction: column; gap: 8px; overflow: hidden; } .is-globe .legend { justify-content: flex-start; }
 
-/* 왼쪽 위 이름과 목록 */
-.place { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 10px 0 6px; margin-left: -6px; border-radius: 12px; font: 600 16px/1 var(--display); } .place:hover, .place:has(+ .place-menu:popover-open) { background: var(--pebble); } .place > svg { color: var(--stone); } .place i, .place-row i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: #f7d9c4; color: #d3694f; flex: none; } .place i svg, .place-row i svg { width: 17px; height: 17px; } .place i { background: var(--accent); color: #fff; } .place i svg { width: 22px; height: 22px; stroke-width: 21; } .place i svg { fill: none; }
-.place-menu { position: fixed; inset: auto; margin: 0; width: 280px; padding: 6px; border: 0; border-radius: 14px; background: var(--bone); color: var(--ink); box-shadow: var(--float); } .place-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px; border-radius: 10px; } .place-row[aria-current] { background: var(--pebble); } .place-row b, .place-row small, .place-row a { display: block; } .place-row b { font-weight: 600; font-size: 14px; } .place-row small { font-size: 12px; color: var(--stone); }
-.place-row.is-locked b { color: var(--ash); } .place-row.is-locked i { background: var(--pebble); color: var(--ash); } .place-row a { width: fit-content; font-size: 12px; color: var(--stone); text-decoration: underline; text-underline-offset: 2px; } .place-row a:hover { color: var(--ink); }
-
-.sync, .sync-card > div { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ash); } .sync { margin-left: auto; } .sync b, .sync-card b { font-weight: 500; } .sync svg, .sync-card svg { width: 17px; height: 17px; flex: none; }
-.sync a, .sync-card a { font-size: 12px; color: var(--stone); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; } .sync a:hover, .sync-card a:hover { color: var(--ink); } .sync + .topbar__date { margin-left: 16px; } .sync[hidden] + .topbar__date { margin-left: auto; } .sync[hidden] { display: none; }
-.sync-card { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--bone); box-shadow: inset 0 0 0 1px var(--pebble); } .sync-card a { margin-left: auto; } .sync-card .btn:disabled { width: 100%; background: var(--pebble); color: var(--ash); opacity: 1; cursor: default; }
-@media (max-width: 760px) { .sync:not([hidden]) ~ #refresh-all { margin-left: 0; } }
+/* 왼쪽 위 이름 */
+.place { display: flex; align-items: center; gap: 10px; height: 40px; font-size: 16px; } .place i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: #fff; flex: none; } .place i svg { width: 22px; height: 22px; stroke-width: 21; fill: none; }
 
 /* 메뉴 · 골라서 적용 · 뷰 · 컨텍스트 */
 .fold summary { list-style: none; cursor: pointer; } .fold summary::-webkit-details-marker { display: none; } .fold summary svg { width: 12px; height: 12px; color: var(--stone); transition: transform .18s; } .fold[open] summary svg { transform: rotate(90deg); } .side__item.fold span, .fold summary span:nth-child(2) { flex: 1; } .fold > .side__item:not(summary) { padding-left: 30px; }
@@ -339,10 +332,7 @@ input[type=date].pick { color-scheme: dark; }
   <symbol id="refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9M19.5 4v5h-5"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
   <symbol id="mav" viewBox="106 106 300 300"><path d="M256 165 170 330H342Z"/><g fill="currentColor" stroke="none"><circle cx="256" cy="165" r="41"/><circle cx="170" cy="330" r="33"/><circle cx="342" cy="330" r="33"/></g></symbol>
-  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
-  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15.5 5.300a3.5 3.5 0 0 1 0 6.400M18 14.200a6.5 6.5 0 0 1 3.5 5.800"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2.5h9v9.5h-17z"/></symbol>
-  <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.5-8.400 5.800 5.800 0 0 1 11.200 1.300A3.600 3.600 0 0 1 17 18.5z"/></symbol>
   <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 8h9M17.5 8H20M4 16h2.500M11 16h9"/><circle cx="15.200" cy="8" r="2.200"/><circle cx="8.800" cy="16" r="2.200"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><path d="M4 5.500h16v13H4zM4 10h16M10 10v8.500"/></symbol>
   <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c5 5 5 11 0 16M12 4c-5 5-5 11 0 16"/></symbol>
@@ -357,9 +347,7 @@ input[type=date].pick { color-scheme: dark; }
 <div id="app" hidden>
   <header class="topbar">
     <button class="btn btn--small" id="back" type="button" hidden><svg><use href="#left"/></svg>대시보드</button>
-    <h1><button class="place" id="place" type="button" aria-haspopup="menu"><i><svg><use href="#mav"/></svg></i>mav<svg><use href="#down"/></svg></button></h1>
-    <div class="place-menu" id="place-menu" popover="auto"></div>
-    <div class="sync is-locked" id="sync" aria-disabled="true"></div>
+    <h1><span class="place"><i><svg><use href="#mav"/></svg></i>mav</span></h1>
     <time class="topbar__date mono" id="clock"></time>
     <span class="topbar__state" id="progress" role="status"></span>
     <button class="icon" id="refresh-all" type="button" aria-label="새로고침" title="다시 읽고 새 파일 정리하기"><svg><use href="#refresh"/></svg></button>
@@ -385,7 +373,7 @@ input[type=date].pick { color-scheme: dark; }
   </main>
   <main class="db" id="db" hidden>
     <nav class="db__side" aria-label="세컨브레인 메뉴"><div class="db__list scroll"></div>
-      <div class="db__foot"><div class="sync-card is-locked" id="sync-card" aria-disabled="true"></div><button class="btn btn--small" id="open-folder" type="button">파일 폴더 열기</button></div></nav>
+      <div class="db__foot"><button class="btn btn--small" id="open-folder" type="button">파일 폴더 열기</button></div></nav>
     <section class="db__main">
       <header class="db__head"><h2></h2><span class="meta db__count"></span>
         <label class="search"><svg><use href="#search"/></svg><input id="page-search" type="search" placeholder="문서 찾기" aria-label="문서 찾기" autocomplete="off"></label></header>
@@ -1457,8 +1445,8 @@ const { ASSETS, Brain, GUIDES, OUTER } = M_disk_js;
 const { build, mount } = M_globe_js;
 const { commandHere, connect, link } = M_web_js;
 
-/** 멤버십 소개 페이지 주소. 멤버십 단추와 "멤버십 회원 제공"이 함께 쓴다 */
-const LESSON_URL = 'https://chatdaeri.com/membership/', START = '세컨브레인 만들어줘', DAILY = 'my-brain-daily';
+/** 강의 소개 페이지 주소. 오른쪽 아래 강의 소개 단추가 쓴다 */
+const LESSON_URL = 'https://chatdaeri.com/ai-os/', START = '세컨브레인 만들어줘', DAILY = 'my-brain-daily';
 const $ = s => document.querySelector(s);
 /** 글자는 항상 textContent로 넣는다(받아 온 글이 코드로 실행되지 않게) */
 function el(tag, props = {}, ...kids) {
@@ -1653,7 +1641,7 @@ const drawBrain = () => view.open ? drawTable() : drawMap();
 function show(open, menu = 'every', name = null) {
   const saved = menu === 'view' && brain.views.find(v => v.이름 === name);
   Object.assign(view, blank(), { open, menu, name }, saved && { target: saved.데이터 ?? '전체', layout: saved.모양, group: saved.묶기 ?? '', period: saved.기간 ?? '', sort: saved.정렬 ?? view.sort, filter: structuredClone(saved.거르기 ?? {}) }, menu === 'new' && { naming: '', panel: '필터', cond: '종류' }); $('#page-search').value = '';
-  $('#dash').hidden = open; $('#db').hidden = !open; $('#back').hidden = !open; $('#sync').hidden = open; drawBrain(); if (open) $('#db .db__table').scrollTop = 0; if (menu === 'new') $('#view-name').focus();
+  $('#dash').hidden = open; $('#db').hidden = !open; $('#back').hidden = !open; drawBrain(); if (open) $('#db .db__table').scrollTop = 0; if (menu === 'new') $('#view-name').focus();
 }
 function dropGlobe() { globe?.destroy(); globe = null; globeSign = ''; }
 /** 구체: 위에 묶음 칩, 아래에 구. 같은 자료면 다시 그리지 않는다(돌려 둔 방향이 풀리지 않게) */
@@ -1952,22 +1940,10 @@ $('#refresh-all').addEventListener('click', () => refresh());
 $('#open-folder').addEventListener('click', guard(async () => desktop.shell.openPath(await desktop.fs.exists(brain.at(ASSETS)) ? brain.at(ASSETS) : brain.root)));
 $('#page-search').addEventListener('input', e => { view.query = e.target.value; view.limit = 200; drawTable(); });
 $('#open-db').addEventListener('click', () => show(true)); $('#back').addEventListener('click', () => show(false));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && view.open && !document.querySelector('dialog[open], .menu, .place-menu:popover-open') && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) show(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && view.open && !document.querySelector('dialog[open], .menu') && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) show(false); });
 $('#skill-search').addEventListener('input', () => drawSkills());
 for (const d of document.querySelectorAll('dialog')) { d.addEventListener('click', e => { if (e.target === d) close(d); }); d.addEventListener('cancel', e => { if (unsaved?.()) { e.preventDefault(); close(d); } }); }
-$('#lesson').replaceChildren(el('div', {}, el('small', {}, '팀 대시보드 / 원격 대시보드까지 만들고 싶다면?'), '챗대리의 AI 자동화 멤버십 보러 가기'), el('span', {}, '→')); if (LESSON_URL) $('#lesson').href = LESSON_URL;
-/** 멤버십에서만 되는 것: 팀 대시보드 · 동기화. 회색으로 보이고 눌리지 않는다 */
-const forMembers = () => el('a', { href: LESSON_URL || null, ...outside }, '멤버십 회원 제공');
-function drawMember() {
-  $('#sync').replaceChildren(icon('cloud'), el('b', {}, '동기화'), forMembers());
-  $('#sync-card').replaceChildren(el('div', {}, icon('cloud'), el('b', {}, '동기화'), forMembers()), el('button', { class: 'btn btn--small', type: 'button', disabled: true }, '동기화 켜기'));
-  /** 왼쪽 위 이름을 누르면 나오는 목록 */
-  $('#place-menu').replaceChildren(el('button', { class: 'place-row', type: 'button', 'aria-current': 'true', onclick: () => $('#place-menu').hidePopover() }, place('개인 대시보드', 'person', el('small', {}, '나만 봄'))),
-    el('div', { class: 'place-row is-locked', 'aria-disabled': 'true' }, place('팀 대시보드', 'people', forMembers())));
-}
-const place = (name, sign, sub) => [el('i', {}, icon(sign)), el('span', {}, el('b', {}, name), sub)];
-drawMember();
-$('#place').addEventListener('click', () => { const at = $('#place').getBoundingClientRect(), box = $('#place-menu'); box.style.left = `${at.left}px`; box.style.top = `${at.bottom + 8}px`; box.togglePopover(); });
+$('#lesson').replaceChildren(el('div', {}, el('small', {}, '나만의 AI 에이전트 시스템을 만들고 싶다면?'), '강의 소개 보기'), el('span', {}, '→')); $('#lesson').href = LESSON_URL;
 
 gate('mav 대시보드', el('p', {}, '여는 중'));
 try {
